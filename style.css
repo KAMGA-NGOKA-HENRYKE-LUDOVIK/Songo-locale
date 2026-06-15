@@ -1,0 +1,220 @@
+/* ================= CORRECTION COMMUNE ================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --bois-fonce: #362216;
+    --bois-clair: #5c3a24;
+    --interieur-case: #1e120b;
+    --bg-page: #f4efe6;
+    --text-sombre: #251810;
+    --accent: #d39e45;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-sombre);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px; /* Donne de l'air autour de l'application */
+    
+    /* FORCE LA BARRE VERTICALE : Empêche l'interface de sauter de gauche à droite */
+    overflow-y: scroll; 
+}
+
+#game-wrapper {
+    max-width: 1150px; /* Plus large pour étirer le jeu */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* Plus d'espace vertical entre les blocs */
+}
+
+/* ================= EN-TÊTE DU JEU ================= */
+#songo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 20px 35px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-songo {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--bois-fonce);
+}
+
+.version-badge {
+    font-size: 10px;
+    background: var(--bois-clair);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    line-height: 1.2;
+    font-weight: bold;
+}
+
+.nav-btn {
+    background: var(--bois-fonce);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.nav-btn:hover {
+    background: var(--bois-clair);
+    transform: translateY(-2px);
+}
+
+/* ================= COMPTEURS ET STATUS ================= */
+#game-status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px; /* Décale les blocs de score */
+}
+
+.score-box {
+    background: #fff;
+    padding: 15px 25px;
+    border-radius: 14px;
+    min-width: 180px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.score-box.nord { border-top: 5px solid #e74c3c; }
+.score-box.sud { border-top: 5px solid #2ecc71; }
+
+.player-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #a0a0a0;
+    letter-spacing: 1px;
+}
+
+.score-counter {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+#status-message-box {
+    flex-grow: 1;
+    background: var(--bois-fonce);
+    color: #fff;
+    text-align: center;
+    padding: 18px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    
+    /* EMPÊCHE LE TEXTE DE PRENDRE DE LA LARGEUR ET DE MODIFIER LA BOÎTE */
+    white-space: nowrap; 
+}
+
+/* ================= LE TABLIER DE JEU (AÉRÉ) ================= */
+#songo-board-container {
+    background: var(--bois-fonce);
+    padding: 50px 40px; /* Plus d'épaisseur pour le cadre en bois */
+    border-radius: 32px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4), inset 0 4px 12px rgba(255,255,255,0.2);
+}
+
+.board-wood {
+    background: var(--bois-clair);
+    padding: 60px 35px; /* Grand espace à l'intérieur du tablier */
+    border-radius: 20px;
+    box-shadow: inset 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 90px; /* Écarte ÉNORMÉMENT la rangée du haut de la rangée du bas */
+}
+
+.row-container {
+    display: grid; /* Remplacé Flexbox par CSS Grid pour bloquer les structures */
+    grid-template-columns: repeat(7, 1fr); /* 7 colonnes strictement identiques */
+    gap: 25px; /* Écarte les trous horizontalement les uns des autres */
+}
+
+.case {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--interieur-case);
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 12px 20px rgba(0,0,0,0.7), 0 2px 4px rgba(255,255,255,0.1);
+    transition: transform 0.2s ease, background-color 0.2s;
+}
+
+.case:hover {
+    transform: scale(1.05);
+    background: #28190e;
+}
+
+/* Libellés des cases (N1, S1...) décalés proprement */
+.case-label {
+    position: absolute;
+    font-size: 12px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.5px;
+}
+.nord-row .case-label { top: -30px; }
+.sud-row .case-label { bottom: -30px; }
+
+/* LE CHIFFRE CENTRAL (Remplaçant des graines physiques) */
+.nb-badge {
+    position: absolute; /* ESSENTIEL : Empêche le chiffre de déformer la case */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centre parfaitement au milieu */
+    width: 100%;
+    text-align: center;
+    
+    font-size: 36px; /* Très grand chiffre pour une lisibilité parfaite */
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    user-select: none;
+    transition: all 0.2s ease;
+    
+    font-variant-numeric: tabular-nums; /* ESSENTIEL : Force tous les chiffres à faire la même taille */
+}
+
+/* Petit effet de couleur quand une case est vide */
+.case[data-index] .nb-badge:empty,
+.case .nb-badge[innerText="0"] {
+    color: rgba(255,255,255,0.15);
+}
+
+.graines-container {
+    display: none; /* Supprime complètement l'ancien espace des graines */
+}

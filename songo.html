@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Songo - Version Locale</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id=\"game-wrapper\">
+        
+        <header id="songo-header">
+            <div class="header-left">
+                <div class="logo-songo">SONGO</div>
+                <div class="version-badge">VERSION<br><strong>LOCALE</strong></div>
+            </div>
+            
+            <div class="header-center">
+                <button class="nav-btn" id="btn-nouvelle-partie">Nouvelle Partie</button>
+            </div>
+            
+            <div class="header-right">
+            </div>
+        </header>
+
+        <div id="game-status-bar">
+            <div class="score-box nord">
+                <span class="player-label">NORD</span>
+                <div class="score-counter"><span id="graines-j2">0</span> / 40</div>
+            </div>
+            
+            <div id="status-message-box">
+                <span id="status-message">Tour du Joueur 1 (Sud)</span>
+            </div>
+            
+            <div class="score-box sud">
+                <span class="player-label">SUD</span>
+                <div class="score-counter"><span id="graines-j1">0</span> / 40</div>
+            </div>
+        </div>
+
+        <div id="songo-board-container">
+            <div class="board-wood">
+                <div class="row-container nord-row">
+                    <div class="case" data-index="0">
+                        <span class="case-label">N1</span>
+                        <div class="graines-container"></div>
+                        <span class="nb-badge">5</span>
+                    </div>
+                    <div class="case" data-index="1">
+                        <span class="case-label">N2</span>
+                        <div class="graines-container"></div>
+                        <span class="nb-badge">5</span>
+                    </div>
+                    <div class="case" data-index="2">
+                        <span class="case-label">N3</span>
+                        <div class="graines-container"></div>
+                        <span class="nb-badge">5</span>
+                    </div>
+                    <div class="case" data-index="3">
+                        <span class="case-label">N4</span>
+                        <div class="graines-container"></div>
+                        <span class="nb-badge">5</span>
+                    </div>
+                    <div class="case" data-index="4">
+                        <span class="case-label">N5</span>
+                        <div class="graines-container"></div>
+                        <span class="nb-badge">5</span>
+                    </div>
+                    <div class="case" data-index="5">
+                        <span class="case-label">N6</span>
+                        <div class="graines-container"></div>
+                        <span class="nb-badge">5</span>
+                    </div>
+                    <div class="case" data-index="6">
+                        <span class="case-label">N7</span>
+                        <div class="graines-container"></div>
+                        <span class="nb-badge">5</span>
+                    </div>
+                </div>
+
+                <div class="row-container sud-row">
+                    <div class="case" data-index="7">
+                        <span class="case-label">S1</span>
+                        <div class="graines-container"></div>
+                        <span class="nb-badge">5</span>
+                    </div>
+                    <div class="case" data-index="8">
+                        <span class="case-label">S2</span>
+                        <div class="graines-container"></div>
+                        <span class="nb-badge">5</span>
+                    </div>
+                    <div class="case" data-index="9">
+                        <span class="case-label">S3</span>
+                        <div class="graines-container"></div>
+                        <span class="nb-badge">5</span>
+                    </div>
+                    <div class="case" data-index="10">
+                        <span class="case-label">S4</span>
+                        <div class="graines-container"></div>
+                        <span class="nb-badge">5</span>
+                    </div>
+                    <div class="case" data-index="11">
+                        <span class="case-label">S5</span>
+                        <div class="graines-container"></div>
+                        <span class="nb-badge">5</span>
+                    </div>
+                    <div class="case" data-index="12">
+                        <span class="case-label">S6</span>
+                        <div class="graines-container"></div>
+                        <span class="nb-badge">5</span>
+                    </div>
+                    <div class="case" data-index="13">
+                        <span class="case-label">S7</span>
+                        <div class="graines-container"></div>
+                        <span class="nb-badge">5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
